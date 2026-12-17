@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Billel Bouras — Full-stack developer, SaaS &amp; 3D designer</title>
+<meta name="description" content="Billel Bouras is a full-stack web developer and graphic designer from Blida, Algeria. Websites, SaaS products, real-time 3D and brand design. Available for freelance work.">
+<meta name="theme-color" content="#05060a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Billel Bouras — Web, SaaS, 3D &amp; Design">
+<meta property="og:description" content="Full-stack developer and designer building websites, SaaS products and interactive 3D. Available for freelance.">
+<meta property="og:image" content="https://billelbr.github.io/test/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
+<noscript><style>#loader{display:none}</style></noscript>
+</head>
+<body>
+
+<div id="loader" aria-hidden="true">
+  <div class="loader-inner">
+    <span class="loader-count"><b id="loadNum">0</b>%</span>
+    <span class="loader-label">Booting the experience</span>
+    <span class="loader-bar"><i id="loadBar"></i></span>
+  </div>
+</div>
+
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><i></i></div>
+<div class="cursor" aria-hidden="true"><i class="c-dot"></i><i class="c-ring"><span></span></i></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#home" aria-label="Billel Bouras, back to top"><img src="assets/logo.webp" alt="" width="34" height="34"><span>Billel<em>.br</em></span></a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="#expertise" data-link>Expertise</a>
+    <a href="#work" data-link>Work</a>
+    <a href="#lab" data-link>3D Lab</a>
+    <a href="#services" data-link>Services</a>
+    <a href="#about" data-link>About</a>
+    <a href="#contact" data-link>Contact</a>
+  </nav>
+  <a class="btn btn-sm" href="#contact" data-magnetic><span>Let's talk</span></a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <a href="#expertise">Expertise</a><a href="#work">Work</a><a href="#lab">3D Lab</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a>
+</div>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div class="hero-meta">
+      <span class="dot-live"></span> Available for freelance
+      <span class="sep">/</span> Blida, DZ <span class="sep">/</span> <time id="clock">--:--</time>
+    </div>
+    <p class="kicker reveal">Full-stack developer · UI/UX &amp; graphic designer</p>
+    <h1 class="hero-title" aria-label="Crafting web, SaaS and 3D experiences">
+      <span class="ln"><span>Crafting web,</span></span>
+      <span class="ln"><span class="grad">SaaS &amp; 3D</span></span>
+      <span class="ln"><span>experiences.</span></span>
+    </h1>
+    <p class="hero-sub reveal">I'm <strong>Billel Bouras</strong> — a developer who designs and a designer who codes. I build fast websites, multi-role SaaS platforms and real-time 3D, and I shape the brand around them.</p>
+    <div class="hero-cta reveal">
+      <a class="btn" href="#work" data-magnetic><span>See my work</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-ghost" href="assets/Billel-Bouras-CV.pdf" download data-magnetic><span>Download CV</span></a>
+    </div>
+    <ul class="hero-pillars reveal" aria-label="What I do">
+      <li><a href="#expertise"><b>01</b> Web</a></li>
+      <li><a href="#expertise"><b>02</b> SaaS</a></li>
+      <li><a href="#expertise"><b>03</b> 3D</a></li>
+      <li><a href="#expertise"><b>04</b> Design</a></li>
+    </ul>
+    <div class="scroll-cue" aria-hidden="true"><span>Scroll</span><i></i></div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<section class="marquee" aria-label="Tools I work with">
+  <div class="marquee-track" id="marqueeTrack">
+    <div class="marquee-set">
+      <span>Next.js</span><i>✦</i><span>TypeScript</span><i>✦</i><span>Three.js</span><i>✦</i><span>GSAP</span><i>✦</i><span>Supabase</span><i>✦</i><span>Rust</span><i>✦</i><span>Webflow</span><i>✦</i><span>Framer</span><i>✦</i><span>Figma</span><i>✦</i><span>WordPress</span><i>✦</i><span>After Effects</span><i>✦</i><span>Illustrator</span><i>✦</i>
+    </div>
+    <div class="marquee-set" aria-hidden="true">
+      <span>Next.js</span><i>✦</i><span>TypeScript</span><i>✦</i><span>Three.js</span><i>✦</i><span>GSAP</span><i>✦</i><span>Supabase</span><i>✦</i><span>Rust</span><i>✦</i><span>Webflow</span><i>✦</i><span>Framer</span><i>✦</i><span>Figma</span><i>✦</i><span>WordPress</span><i>✦</i><span>After Effects</span><i>✦</i><span>Illustrator</span><i>✦</i>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATEMENT ============ -->
+<section class="statement" id="statement">
+  <div class="wrap">
+    <p class="label"><i></i> Hello, I'm Billel</p>
+    <p class="statement-text" id="statementText">I'm a developer who designs and a designer who codes. From a graphic-arts school in Blida to shipping SaaS platforms, desktop apps and real-time 3D, I care about one thing: building products that look right and work right.</p>
+    <dl class="stats">
+      <div><dt><b data-count="8">0</b>+</dt><dd>Featured projects</dd></div>
+      <div><dt><b data-count="4">0</b></dt><dd>Disciplines, one head</dd></div>
+      <div><dt><b data-count="3">0</b></dt><dd>Languages: AR · FR · EN</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============ EXPERTISE (pinned, drives the 3D shapes) ============ -->
+<section class="expertise" id="expertise">
+  <div class="pin">
+    <div class="wrap exp-grid">
+      <div class="exp-head">
+        <p class="label"><i></i> Expertise</p>
+        <div class="exp-index" aria-hidden="true"><span id="expNum">01</span><em>/ 04</em></div>
+      </div>
+
+      <div class="exp-panels">
+        <article class="panel is-active" data-i="0">
+          <h2>Web</h2>
+          <p class="panel-lead">Websites that load fast and feel alive.</p>
+          <p>Responsive sites, landing pages and WordPress builds, with scroll motion and WebGL where it earns its place. Clean HTML, careful CSS, no bloat.</p>
+          <ul class="chips"><li>HTML · CSS · JS</li><li>WordPress</li><li>Webflow</li><li>Framer</li><li>GSAP</li></ul>
+        </article>
+        <article class="panel" data-i="1">
+          <h2>SaaS</h2>
+          <p class="panel-lead">Products people log into every day.</p>
+          <p>Multi-role platforms with auth, permissions, real-time updates, billing logic and dashboards. Built secure by default, with the database doing the policing.</p>
+          <ul class="chips"><li>Next.js</li><li>TypeScript</li><li>Supabase</li><li>Postgres RLS</li><li>Tailwind</li></ul>
+        </article>
+        <article class="panel" data-i="2">
+          <h2>3D</h2>
+          <p class="panel-lead">Interactive 3D, right in the browser.</p>
+          <p>Real-time scenes, shaders and scroll-driven product moments. The background of this page is live WebGL, and so is the lab further down.</p>
+          <ul class="chips"><li>Three.js</li><li>WebGL</li><li>GLSL shaders</li><li>ScrollTrigger</li><li>glTF</li></ul>
+        </article>
+        <article class="panel" data-i="3">
+          <h2>Design</h2>
+          <p class="panel-lead">Brands and interfaces with a point of view.</p>
+          <p>Logos, visual identity, social campaigns, UI/UX and motion. The design background is why my code ships with better spacing, type and rhythm.</p>
+          <ul class="chips"><li>Figma</li><li>Illustrator</li><li>Photoshop</li><li>After Effects</li><li>Premiere</li></ul>
+        </article>
+      </div>
+
+      <ol class="exp-steps" aria-hidden="true">
+        <li class="is-active"><i></i>Web</li><li><i></i>SaaS</li><li><i></i>3D</li><li><i></i>Design</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORK (pinned horizontal gallery) ============ -->
+<section class="work" id="work">
+  <div class="work-pin">
+    <div class="work-head wrap">
+      <div>
+        <p class="label"><i></i> Selected work</p>
+        <h2 class="h2"><span class="ln"><span>Things I've built</span></span><span class="ln"><span class="grad">&amp; designed.</span></span></h2>
+      </div>
+      <div class="work-count" aria-hidden="true"><b id="workNum">01</b><em>/ 08</em></div>
+    </div>
+
+    <div class="work-track" id="workTrack">
+
+      <article class="card" data-cursor="Open">
+        <div class="card-media">
+          <div class="mock mock-os" aria-hidden="true">
+            <aside><i class="on"></i><i></i><i></i><i></i><i></i></aside>
+            <div class="mock-main">
+              <div class="mock-top"><b></b><span></span></div>
+              <div class="kpis"><div><small>Open</small><strong>24</strong></div><div><small>In review</small><strong>7</strong></div><div class="hl"><small>Hours left</small><strong>38h</strong></div></div>
+              <div class="chart"><i style="--h:40%"></i><i style="--h:62%"></i><i style="--h:48%"></i><i style="--h:80%"></i><i style="--h:58%"></i><i style="--h:92%"></i><i style="--h:70%"></i></div>
+              <div class="rows"><p><em></em><span></span><u>Review</u></p><p><em></em><span></span><u class="ok">Delivered</u></p></div>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-top"><span class="tag t-saas">SaaS platform</span><span class="priv">Private product</span></div>
+          <h3>POSITIV OS</h3>
+          <p>An operating system for a creative agency. Clients send requests, the team delivers, and everything is tracked in hours. Three roles (owner, team, client), a versioned review flow, files and brand system, reports, and full English, French and Arabic.</p>
+          <ul class="chips"><li>Next.js</li><li>TypeScript</li><li>Supabase</li><li>RLS</li><li>Tailwind</li></ul>
+        </div>
+      </article>
+
+      <article class="card" data-cursor="Visit">
+        <div class="card-media"><img class="pimg" src="assets/positiv.webp" alt="Positiv Agency website hero: the embedded creative team for channel partners" loading="lazy" width="1400" height="875"></div>
+        <div class="card-body">
+          <div class="card-top"><span class="tag t-web">Website</span></div>
+          <h3>Positiv Agency</h3>
+          <p>Marketing site for an embedded creative team that serves channel partners: brand systems, sales assets, websites and campaigns, presented with a bold type-led look.</p>
+          <ul class="chips"><li>Web design</li><li>Front-end</li><li>Brand</li></ul>
+          <div class="card-links"><a href="https://positiv.agency" target="_blank" rel="noopener">Live site <span>↗</span></a></div>
+        </div>
+      </article>
+
+      <article class="card" data-cursor="Open">
+        <div class="card-media">
+          <div class="mock mock-studio" aria-hidden="true">
+            <div class="studio-bar"><i></i><i></i><i></i><span>PositivStudio</span></div>
+            <div class="studio-body">
+              <div class="studio-preview"><div class="orb"></div><div class="play"></div></div>
+              <div class="studio-side"><p></p><p></p><p></p><p class="hl"></p></div>
+            </div>
+            <div class="studio-timeline">
+              <div class="trk"><b style="--w:34%;--l:4%"></b><b class="b2" style="--w:28%;--l:42%"></b><b style="--w:20%;--l:74%"></b></div>
+              <div class="trk"><b class="b3" style="--w:44%;--l:12%"></b><b class="b2" style="--w:30%;--l:60%"></b></div>
+              <div class="trk"><b class="b4" style="--w:70%;--l:6%"></b></div>
+              <span class="playhead"></span>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-top"><span class="tag t-app">Desktop app</span></div>
+          <h3>PositivStudio</h3>
+          <p>A video editor for Windows with timeline editing, motion graphics, automatic subtitles and an AI assistant that takes over repetitive edits. Runs locally on your machine.</p>
+          <ul class="chips"><li>TypeScript</li><li>Windows</li><li>AI</li><li>Video</li></ul>
+          <div class="card-links"><a href="https://github.com/BillelBR/PositivStudio" target="_blank" rel="noopener">GitHub <span>↗</span></a></div>
+        </div>
+      </article>
+
+      <article class="card" data-cursor="Open">
+        <div class="card-media">
+          <div class="mock mock-verba" aria-hidden="true">
+            <div class="verba-doc">
+              <p class="l1"><span>Bonjour, je </span><em>voudrais</em><span class="caret"></span></p>
+              <p class="l2"></p><p class="l3"></p>
+            </div>
+            <div class="verba-bar"><b>voudrais</b><b>veux</b><b>aimerais</b><i>EN</i><i class="on">FR</i><i>AR</i></div>
+            <div class="verba-fix"><span>مرحبا</span><u>→</u><span>Hello</span></div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-top"><span class="tag t-app">Desktop app</span></div>
+          <h3>Verba</h3>
+          <p>A writing assistant that works across apps: word suggestions, instant correction, offline English / French / Arabic translation, and a fixer for text typed on the wrong keyboard layout.</p>
+          <ul class="chips"><li>Rust</li><li>Offline-first</li><li>NLP</li><li>AR · FR · EN</li></ul>
+          <div class="card-links"><a href="https://github.com/BillelBR/verba" target="_blank" rel="noopener">GitHub <span>↗</span></a></div>
+        </div>
+      </article>
+
+      <article class="card" data-cursor="Visit">
+        <div class="card-media"><img class="pimg" src="assets/dzgold.webp" alt="Gold Algeria: live gold prices in Algeria, Arabic interface with price cards and chart" loading="lazy" width="1400" height="875"></div>
+        <div class="card-body">
+          <div class="card-top"><span class="tag t-web">Web app</span></div>
+          <h3>Gold Algeria</h3>
+          <p>Live gold prices in Algeria for 18, 21, 22 and 24 carat, based on the parallel market, with price history charts and an Arabic / English switch.</p>
+          <ul class="chips"><li>JavaScript</li><li>Charts</li><li>RTL</li><li>i18n</li></ul>
+          <div class="card-links"><a href="https://billelbr.github.io/dzgoldprice/" target="_blank" rel="noopener">Live <span>↗</span></a><a href="https://github.com/BillelBR/dzgoldprice" target="_blank" rel="noopener">GitHub <span>↗</span></a></div>
+        </div>
+      </article>
+
+      <article class="card" data-cursor="Visit">
+        <div class="card-media"><img class="pimg" src="assets/canteen.webp" alt="Canteen management dashboard with KPI cards, monthly purchase chart and stock table" loading="lazy" width="1400" height="787"></div>
+        <div class="card-body">
+          <div class="card-top"><span class="tag t-saas">Web app</span></div>
+          <h3>Canteen Management</h3>
+          <p>Manages meals, suppliers, stock, users and daily operations of a canteen, with a dashboard, purchase charts and low-stock alerts.</p>
+          <ul class="chips"><li>Dashboard</li><li>Stock</li><li>Charts</li><li>PHP · MySQL</li></ul>
+          <div class="card-links"><a href="https://code-assistant-arabic--billelbouras31.replit.app" target="_blank" rel="noopener">Live <span>↗</span></a></div>
+        </div>
+      </article>
+
+      <article class="card" data-cursor="Behance">
+        <div class="card-media"><img class="pimg" src="assets/social.webp" alt="Set of Arabic social media posts for a men's skincare line on a deep blue background" loading="lazy" width="1600" height="900"></div>
+        <div class="card-body">
+          <div class="card-top"><span class="tag t-design">Graphic design</span></div>
+          <h3>Social Media Designs</h3>
+          <p>Arabic-first social campaign visuals: consistent grid, strong product focus and clear calls to action, built to stop the scroll.</p>
+          <ul class="chips"><li>Photoshop</li><li>Illustrator</li><li>Campaign</li></ul>
+          <div class="card-links"><a href="https://www.behance.net/billelbouras" target="_blank" rel="noopener">Behance <span>↗</span></a></div>
+        </div>
+      </article>
+
+      <article class="card" data-cursor="Watch">
+        <div class="card-media"><img class="pimg" src="assets/video.webp" alt="Video editing session in Premiere Pro with a vertical promo clip and a multi-track timeline" loading="lazy" width="1400" height="756"></div>
+        <div class="card-body">
+          <div class="card-top"><span class="tag t-design">Video &amp; motion</span></div>
+          <h3>Video &amp; Motion</h3>
+          <p>Short-form edits, typographic promos and motion graphics for social, cut and animated in Premiere Pro and After Effects.</p>
+          <ul class="chips"><li>Premiere Pro</li><li>After Effects</li><li>Motion</li></ul>
+          <div class="card-links"><a href="https://www.youtube.com/@Studio_Billel_Br" target="_blank" rel="noopener">YouTube <span>↗</span></a></div>
+        </div>
+      </article>
+
+      <a class="card card-end" href="https://www.behance.net/billelbouras" target="_blank" rel="noopener" data-cursor="Go">
+        <span class="end-kicker">There's more</span>
+        <span class="end-title">Full design<br>portfolio on<br><span class="grad">Behance</span></span>
+        <span class="end-arrow">↗</span>
+      </a>
+    </div>
+
+    <div class="work-bar" aria-hidden="true"><i id="workBar"></i></div>
+  </div>
+</section>
+
+<!-- ============ 3D LAB ============ -->
+<section class="lab" id="lab">
+  <div class="wrap lab-grid">
+    <div class="lab-copy">
+      <p class="label"><i></i> 3D Lab</p>
+      <h2 class="h2"><span class="ln"><span>Real-time 3D,</span></span><span class="ln"><span class="grad">in your browser.</span></span></h2>
+      <p class="lab-text">This is <strong>Gyro Core</strong>, a model I built entirely in code with Three.js: no imported mesh, just geometry, PBR materials and motion. Drag to rotate. It assembles itself as you scroll in.</p>
+      <div class="lab-ctrl" role="group" aria-label="3D controls">
+        <div class="ctrl-row"><span>Material</span>
+          <button class="chip-btn is-on" data-mat="chrome" aria-pressed="true">Chrome</button>
+          <button class="chip-btn" data-mat="matte" aria-pressed="false">Matte</button>
+          <button class="chip-btn" data-mat="neon" aria-pressed="false">Neon</button>
+        </div>
+        <div class="ctrl-row"><span>View</span>
+          <button class="chip-btn is-on" id="btnSpin" aria-pressed="true">Auto-rotate</button>
+          <button class="chip-btn" id="btnWire" aria-pressed="false">Wireframe</button>
+          <button class="chip-btn" id="btnExplode" aria-pressed="false">Explode</button>
+        </div>
+        <div class="ctrl-row"><span>Light</span>
+          <button class="swatch is-on" data-light="#3d7bff" style="--c:#3d7bff" aria-label="Blue light" aria-pressed="true"></button>
+          <button class="swatch" data-light="#8b5cff" style="--c:#8b5cff" aria-label="Violet light" aria-pressed="false"></button>
+          <button class="swatch" data-light="#3de0ff" style="--c:#3de0ff" aria-label="Cyan light" aria-pressed="false"></button>
+          <button class="swatch" data-light="#ff9d4d" style="--c:#ff9d4d" aria-label="Amber light" aria-pressed="false"></button>
+        </div>
+      </div>
+    </div>
+    <div class="lab-stage" data-cursor="Drag">
+      <canvas id="labCanvas" aria-label="Interactive 3D model, drag to rotate" role="img"></canvas>
+      <div class="lab-hud" aria-hidden="true"><span>GYRO CORE · LIVE WEBGL</span><span id="labFps">— fps</span></div>
+      <div class="lab-hint" aria-hidden="true">Drag to rotate</div>
+      <p class="lab-fallback" id="labFallback" hidden>Your browser couldn't start WebGL, so the 3D lab is off. The rest of the site works as usual.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="services" id="services">
+  <div class="wrap">
+    <p class="label"><i></i> Services</p>
+    <h2 class="h2"><span class="ln"><span>How I can help</span></span></h2>
+    <ul class="svc-list">
+      <li class="svc"><button class="svc-row" aria-expanded="false"><span class="n">01</span><span class="t">Web development</span><span class="x" aria-hidden="true"></span></button><div class="svc-body"><p>Responsive websites, blogs, dashboards and custom solutions, built clean and fast.</p></div></li>
+      <li class="svc"><button class="svc-row" aria-expanded="false"><span class="n">02</span><span class="t">SaaS &amp; web apps</span><span class="x" aria-hidden="true"></span></button><div class="svc-body"><p>From idea to a working product: auth, roles, database, dashboards and the details in between.</p></div></li>
+      <li class="svc"><button class="svc-row" aria-expanded="false"><span class="n">03</span><span class="t">Interactive 3D &amp; motion</span><span class="x" aria-hidden="true"></span></button><div class="svc-body"><p>WebGL hero scenes, product viewers and scroll-driven animation that make a site memorable.</p></div></li>
+      <li class="svc"><button class="svc-row" aria-expanded="false"><span class="n">04</span><span class="t">UI/UX design</span><span class="x" aria-hidden="true"></span></button><div class="svc-body"><p>User-friendly interfaces for websites and web apps, from wireframes to polished screens.</p></div></li>
+      <li class="svc"><button class="svc-row" aria-expanded="false"><span class="n">05</span><span class="t">Branding &amp; graphic design</span><span class="x" aria-hidden="true"></span></button><div class="svc-body"><p>Logos, visual identity, social media and print: one consistent look across every touchpoint.</p></div></li>
+      <li class="svc"><button class="svc-row" aria-expanded="false"><span class="n">06</span><span class="t">WordPress &amp; maintenance</span><span class="x" aria-hidden="true"></span></button><div class="svc-body"><p>Custom themes, content management, updates, fixes, optimization and technical support.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <figure class="about-photo" data-cursor="Hi">
+      <div class="photo-frame"><img src="assets/billel.webp" alt="Portrait of Billel Bouras" width="800" height="800" loading="lazy"></div>
+      <figcaption><span>Billel Bouras</span><em>Blida, Algeria</em></figcaption>
+    </figure>
+    <div class="about-copy">
+      <p class="label"><i></i> About</p>
+      <h2 class="h2"><span class="ln"><span>Pixels, code,</span></span><span class="ln"><span class="grad">and hands-on grit.</span></span></h2>
+      <p class="reveal">I started in graphic arts, printing and digital media, then taught myself to build for the web by shipping real projects. Today I work across design and engineering, so the person drawing the interface is the same one wiring it up.</p>
+      <p class="reveal">Before screens, I worked with my hands: truck mechanics, carpentry, car body repair, motorcycle delivery. It taught me patience, how things are put together, and that a finished job matters more than a clever idea.</p>
+      <ol class="timeline">
+        <li><span class="when">Training</span><h3>Professional Training Degree</h3><p>National Specialized Institute of Vocational Training, Blida: graphic arts, printing and digital media.</p></li>
+        <li><span class="when">Self-taught</span><h3>Web development</h3><p>HTML, CSS, JavaScript, PHP, MySQL and WordPress, then Next.js, TypeScript, Supabase and Three.js, learned through practical projects.</p></li>
+        <li><span class="when">Now</span><h3>Freelance developer &amp; designer</h3><p>Web, SaaS, 3D and brand design for clients, plus my own products: PositivStudio and Verba.</p></li>
+      </ol>
+      <div class="langs"><span>Arabic · native</span><span>French · good</span><span>English · working</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="label"><i></i> Get in touch</p>
+    <h2 class="mega"><span class="ln"><span>Let's build</span></span><span class="ln"><span class="grad">something that</span></span><span class="ln"><span>moves.</span></span></h2>
+    <div class="contact-grid">
+      <div class="contact-links">
+        <a class="mail" href="mailto:billelbouras31@gmail.com" data-magnetic><span>billelbouras31@gmail.com</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <div class="contact-rows">
+          <a href="tel:+213797475913">+213 797 47 59 13</a>
+          <a href="https://api.whatsapp.com/send/?phone=213797475913&amp;text=Salam+Billel%2C+I+saw+your+portfolio+and+I%27d+like+to+talk." target="_blank" rel="noopener">WhatsApp ↗</a>
+        </div>
+        <ul class="socials">
+          <li><a href="https://github.com/BillelBR" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.behance.net/billelbouras" target="_blank" rel="noopener">Behance</a></li>
+          <li><a href="https://www.linkedin.com/in/billel-bouras-31216231b/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.youtube.com/@Studio_Billel_Br" target="_blank" rel="noopener">YouTube</a></li>
+          <li><a href="https://instagram.com/billel_bouras" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/el.blidi.507" target="_blank" rel="noopener">Facebook</a></li>
+        </ul>
+      </div>
+      <form class="form" id="contactForm" novalidate>
+        <label><span>Your name</span><input name="name" type="text" autocomplete="name" required></label>
+        <label><span>Your email</span><input name="email" type="email" autocomplete="email" required></label>
+        <label><span>Tell me about the project</span><textarea name="msg" rows="4" required></textarea></label>
+        <button class="btn" type="submit" data-magnetic><span>Send message</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p class="form-note" id="formNote" role="status">This opens your email app with the message ready to send.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-row">
+    <span>© 2026 Billel Bouras</span>
+    <span>Blida, Algeria · <time id="clock2">--:--</time></span>
+    <a href="#home" data-top>Back to top ↑</a>
+  </div>
+  <div class="foot-mega" aria-hidden="true">BILLEL BR</div>
+</footer>
+
+</body>
+</html>
