@@ -20,11 +20,11 @@
 
 ## About
 
-I'm **Billel Bouras**, a full-stack developer and 3D / graphic designer from **Blida, Algeria**. I build fast websites, multi-role SaaS platforms and real-time 3D (modelled in Blender, delivered with Three.js), and I design the brand around them. I trained in graphic arts and taught myself to code by shipping real projects, so the same person draws the interface and wires it up.
+I'm **Billel Bouras**, a full-stack developer and graphic designer from **Blida, Algeria**. I build fast websites, multi-role SaaS platforms and real-time 3D with Three.js, and I design the brand around them. **Blender** is my hobby: I love it and I'm learning it. I trained in graphic arts and taught myself to code by shipping real projects, so the same person draws the interface and wires it up.
 
 ## Billel × Positiv
 
-I work with **[Positiv](https://positiv.agency)**, an embedded creative team for channel partners. The team ships brand systems, sales assets, websites and campaigns; I build the products, sites and 3D that sit underneath, so the creative work and the tools it runs on come from the same table.
+I work with **[Positiv](https://positiv.agency)**, an embedded creative team for channel partners. The team ships brand systems, sales assets, websites and campaigns; I build the platform, the website and the apps the team works with, so the creative work and the tools it runs on come from the same table.
 
 <table>
 <tr>
@@ -34,7 +34,6 @@ I work with **[Positiv](https://positiv.agency)**, an embedded creative team for
 <li><b>POSITIV OS</b>: the platform where clients send requests, the team delivers and every hour is tracked (private)</li>
 <li><b><a href="https://positiv.agency">positiv.agency</a></b>: the public site</li>
 <li><b><a href="https://github.com/BillelBR/PositivStudio">PositivStudio</a></b>: a local video editor with timeline, subtitles and an AI assistant</li>
-<li><b>Brand, motion &amp; 3D</b> for campaigns</li>
 </ul>
 </td>
 </tr>
@@ -48,8 +47,8 @@ Open to **freelance** work too. The quickest way to reach me is [billelbouras31@
 |---|---|
 | **Web** | Responsive sites, landing pages, WordPress, Webflow and Framer, with GSAP and WebGL motion where it earns its place. |
 | **SaaS** | Multi-role platforms: auth, permissions, real-time, billing logic, dashboards. Next.js, TypeScript, Supabase (Postgres with row-level security). |
-| **3D** | **Blender** for modelling, materials and renders; glTF for delivery; Three.js scenes, GLSL shaders, scroll-driven product moments and interactive viewers. |
-| **Design** | Logos, identity, social campaigns, UI/UX and motion in Figma, Illustrator, Photoshop, After Effects, Premiere and Blender. |
+| **3D** | Three.js scenes, GLSL shaders, scroll-driven product moments and interactive viewers. Blender is my hobby, and I'm learning it. |
+| **Design** | Logos, identity, social campaigns, UI/UX and motion in Figma, Illustrator, Photoshop, After Effects and Premiere. |
 
 ## What's inside the portfolio
 
@@ -63,7 +62,7 @@ Open to **freelance** work too. The quickest way to reach me is [billelbouras31@
 <td width="50%"><br/><b>Things that react to the mouse</b><ul>
 <li>The 3D hero blob swells toward your cursor and pulses when you click</li>
 <li>Billel × Positiv: block letters that face the cursor, light up on hover, spin on click and push a particle field away</li>
-<li>3D Lab: drag to orbit, or <b>drop a .glb exported from Blender</b> onto the viewer (it stays in your browser)</li>
+<li>3D Lab: drag to orbit, or <b>drop a .glb</b> (for example from Blender) onto the viewer (it stays in your browser)</li>
 <li>Cards tilt in 3D with a light that follows the pointer; magnetic buttons; custom cursor</li>
 </ul><b>And the rest</b><ul>
 <li>Live WebGL background: custom GLSL blob, particles, parallax</li>
@@ -96,6 +95,8 @@ More design work (branding, UI/UX, social, motion) is on [Behance](https://www.b
 
 <img src="https://skillicons.dev/icons?i=html,css,js,ts,react,nextjs,threejs,blender,tailwind,supabase,rust,php,mysql,wordpress,figma,ai,ps,ae,pr,git,github&perline=11" alt="Tools: HTML, CSS, JavaScript, TypeScript, React, Next.js, Three.js, Blender, Tailwind, Supabase, Rust, PHP, MySQL, WordPress, Figma, Illustrator, Photoshop, After Effects, Premiere, Git, GitHub"/>
 
+<sub>Blender: learning, as a hobby.</sub>
+
 </div>
 
 ## Run it locally
@@ -121,7 +122,7 @@ js/collab.js      the Billel × Positiv scene (B and P, particles, mouse reactio
 assets/           images, CV, banner, previews
 ```
 
-3D files: export from Blender with *File → Export → glTF 2.0 → glTF Binary (.glb)* and drop the file on the lab viewer (no Draco / meshopt compression, up to 40 MB).
+3D files: to view a Blender model, export it with *File → Export → glTF 2.0 → glTF Binary (.glb)* and drop the file on the lab viewer (no Draco / meshopt compression, up to 40 MB).
 
 Libraries (loaded from jsDelivr): [Three.js](https://threejs.org) 0.170, [GSAP](https://gsap.com) 3.13 with ScrollTrigger, [Lenis](https://lenis.darkroom.engineering) 1.3. Fonts: Space Grotesk, Inter, JetBrains Mono.
 
