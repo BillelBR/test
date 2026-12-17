@@ -1,5 +1,6 @@
 import { createStage } from './scene.js';
 import { createLab } from './lab.js';
+import { createCollab } from './collab.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -40,15 +41,31 @@ const stage = createStage($('#bg'), { reduced });
 if (!stage) $('#bg').remove();
 const lab = createLab($('#labCanvas'), {
   fps: $('#labFps'),
-  onFirstDrag: () => $('.lab-hint').classList.add('is-gone')
+  onFirstDrag: () => $('#labHint').classList.add('is-gone')
 });
-if (!lab) { $('#labFallback').hidden = false; $('#labCanvas').style.display = 'none'; $('.lab-hud').style.display = 'none'; $('.lab-hint').style.display = 'none'; }
+if (!lab) { $('#labFallback').hidden = false; $('#labCanvas').style.display = 'none'; $('#labStage .lab-hud').style.display = 'none'; $('#labHint').style.display = 'none'; }
+const collab = createCollab($('#collabCanvas'), {
+  onHover: name => { $('#collabHint').textContent = name || (fine ? 'Move your mouse, then click' : 'Tap a letter to spin it'); }
+});
+if (!collab) { $('#collabFallback').hidden = false; $('#collabCanvas').style.display = 'none'; $('.collab-stage .lab-hud').style.display = 'none'; $('#collabHint').style.display = 'none'; }
 
 gsap.ticker.add((time, dt) => {
   stage && stage.frame(time, dt / 1000);
   lab && lab.frame();
+  collab && collab.frame();
 });
 addEventListener('resize', () => stage && stage.resize());
+/* click anywhere on the page background: the 3D core pulses */
+addEventListener('pointerdown', e => { if (stage && !e.target.closest('a,button,input,textarea,label,.lab-stage,.collab-stage')) stage.burst(); });
+/* soft light that follows the cursor on cards and forms */
+if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+  document.addEventListener('pointermove', e => {
+    const el = e.target.closest && e.target.closest('.card, .fact, .form');
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }, { passive: true });
+}
 addEventListener('pointermove', e => stage && stage.pointer((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1), { passive: true });
 
 /* ───────── initial hidden states (set by JS so the page still reads without it) ───────── */
@@ -78,6 +95,7 @@ const ZONES = {
   home: { go: { fx: .5, fy: 0, s: .95, core: 1, shape: -1, spin: 0 }, op: 1 },
   statement: { go: { fx: .66, fy: -.55, s: .42, core: 1, shape: -1 }, op: .55 },
   work: { go: { core: 0, shape: -1 }, op: .28 },
+  positiv: { go: { core: 0, shape: -1 }, op: .22 },
   lab: { go: { core: 0, shape: -1 }, op: 0 },
   services: { go: { fx: .66, fy: .05, s: .55, core: 1, shape: -1 }, op: .4 },
   about: { go: { core: 0, shape: -1 }, op: .3 },
@@ -238,6 +256,13 @@ ScrollTrigger.create({
   onToggle: s => { if (s.isActive) applyZone('work'); }
 });
 
+/* ───────── collab: scroll brings the two letters together ───────── */
+if (collab) {
+  ScrollTrigger.create({ trigger: '.collab-stage', start: 'top 98%', end: 'center 56%', scrub: .5, onUpdate: s => collab.setProgress(s.progress) });
+}
+zone('#positiv', 'positiv', 'top 60%', 'bottom 50%');
+$$('.fact').forEach((el, i) => gsap.from(el, { opacity: 0, x: -34, duration: .9, delay: i * .05, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%' } }));
+
 /* ───────── lab ───────── */
 if (lab) {
   const group = (sel, attr, fn) => $$(sel).forEach(b => b.addEventListener('click', () => {
@@ -250,8 +275,29 @@ if (lab) {
   toggle('#btnSpin', on => lab.setSpin(on));
   toggle('#btnWire', on => lab.setWire(on));
   toggle('#btnExplode', on => lab.setExplode(on));
+  /* bring your own model (.glb from Blender), by button or by dropping it on the viewer */
+  const note = $('#labNote'), noteDefault = note.innerHTML, stage3 = $('#labStage'), fileIn = $('#glbFile');
+  const gyroOnly = $$('[data-gyro]');
+  const say = (msg, err) => { note.textContent = msg; note.classList.toggle('is-err', !!err); };
+  const modelBtns = on => { $('#btnGyro').classList.toggle('is-on', !on); $('#btnGyro').setAttribute('aria-pressed', String(!on)); gyroOnly.forEach(el => el.classList.toggle('is-off', on)); };
+  async function useFile(file) {
+    if (!file) return;
+    say('Reading ' + file.name + '…');
+    try {
+      const r = await lab.loadModel(file);
+      modelBtns(true); $('#labName').textContent = r.name.toUpperCase() + ' · YOUR MODEL'; $('#labHint').classList.add('is-gone');
+      say('Showing ' + r.name + '. Drag to orbit; wireframe and light work on it. It never left your browser.');
+      if ($('#btnExplode').classList.contains('is-on')) $('#btnExplode').click();
+    } catch (e) { say(e.message, true); }
+  }
+  $('#btnLoad').addEventListener('click', () => fileIn.click());
+  fileIn.addEventListener('change', () => { useFile(fileIn.files[0]); fileIn.value = ''; });
+  $('#btnGyro').addEventListener('click', () => { lab.showGyro(); modelBtns(false); $('#labName').textContent = 'GYRO CORE · LIVE WEBGL'; note.innerHTML = noteDefault; note.classList.remove('is-err'); });
+  ['dragenter', 'dragover'].forEach(ev => stage3.addEventListener(ev, e => { e.preventDefault(); stage3.classList.add('is-drop'); }));
+  ['dragleave', 'drop'].forEach(ev => stage3.addEventListener(ev, e => { e.preventDefault(); stage3.classList.remove('is-drop'); }));
+  stage3.addEventListener('drop', e => useFile(e.dataTransfer.files[0]));
   ScrollTrigger.create({
-    trigger: '.lab-stage', start: 'top 96%', end: 'center 52%', scrub: true,
+    trigger: '#labStage', start: 'top 96%', end: 'center 52%', scrub: true,
     onUpdate: s => lab.setScrollExplode(1 - s.progress)
   });
 }

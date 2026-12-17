@@ -11,7 +11,7 @@
 </p>
 
 <a href="https://billelbr.github.io/test/">
-  <img src="./assets/preview/hero.jpg" alt="Portfolio hero: a living 3D blob that follows the mouse, with the headline Crafting web, SaaS and 3D experiences." width="100%"/>
+  <img src="./assets/preview/hero.jpg" alt="Portfolio hero: a living 3D blob that swells toward the mouse, the Billel × Positiv chip and the headline Crafting web, SaaS and 3D experiences." width="100%"/>
 </a>
 
 **[Open the live portfolio →](https://billelbr.github.io/test/)**
@@ -20,9 +20,27 @@
 
 ## About
 
-I'm **Billel Bouras**, a full-stack developer and designer from **Blida, Algeria**. I build fast websites, multi-role SaaS platforms and real-time 3D, and I design the brand around them. I trained in graphic arts and taught myself to code by shipping real projects, so the same person draws the interface and wires it up.
+I'm **Billel Bouras**, a full-stack developer and 3D / graphic designer from **Blida, Algeria**. I build fast websites, multi-role SaaS platforms and real-time 3D (modelled in Blender, delivered with Three.js), and I design the brand around them. I trained in graphic arts and taught myself to code by shipping real projects, so the same person draws the interface and wires it up.
 
-Open to **freelance** work. The quickest way to reach me is [billelbouras31@gmail.com](mailto:billelbouras31@gmail.com) or [WhatsApp](https://api.whatsapp.com/send/?phone=213797475913).
+## Billel × Positiv
+
+I work with **[Positiv](https://positiv.agency)**, an embedded creative team for channel partners. The team ships brand systems, sales assets, websites and campaigns; I build the products, sites and 3D that sit underneath, so the creative work and the tools it runs on come from the same table.
+
+<table>
+<tr>
+<td width="55%"><a href="https://billelbr.github.io/test/#positiv"><img src="./assets/preview/collab.jpg" alt="Interactive 3D letters B and P with an × between them; they follow the cursor and spin on click"/></a></td>
+<td>
+<ul>
+<li><b>POSITIV OS</b>: the platform where clients send requests, the team delivers and every hour is tracked (private)</li>
+<li><b><a href="https://positiv.agency">positiv.agency</a></b>: the public site</li>
+<li><b><a href="https://github.com/BillelBR/PositivStudio">PositivStudio</a></b>: a local video editor with timeline, subtitles and an AI assistant</li>
+<li><b>Brand, motion &amp; 3D</b> for campaigns</li>
+</ul>
+</td>
+</tr>
+</table>
+
+Open to **freelance** work too. The quickest way to reach me is [billelbouras31@gmail.com](mailto:billelbouras31@gmail.com) or [WhatsApp](https://api.whatsapp.com/send/?phone=213797475913).
 
 ## What I do
 
@@ -30,8 +48,8 @@ Open to **freelance** work. The quickest way to reach me is [billelbouras31@gmai
 |---|---|
 | **Web** | Responsive sites, landing pages, WordPress, Webflow and Framer, with GSAP and WebGL motion where it earns its place. |
 | **SaaS** | Multi-role platforms: auth, permissions, real-time, billing logic, dashboards. Next.js, TypeScript, Supabase (Postgres with row-level security). |
-| **3D** | Three.js scenes, GLSL shaders, scroll-driven product moments, interactive viewers. |
-| **Design** | Logos, identity, social campaigns, UI/UX and motion in Figma, Illustrator, Photoshop, After Effects and Premiere. |
+| **3D** | **Blender** for modelling, materials and renders; glTF for delivery; Three.js scenes, GLSL shaders, scroll-driven product moments and interactive viewers. |
+| **Design** | Logos, identity, social campaigns, UI/UX and motion in Figma, Illustrator, Photoshop, After Effects, Premiere and Blender. |
 
 ## What's inside the portfolio
 
@@ -42,12 +60,17 @@ Open to **freelance** work. The quickest way to reach me is [billelbouras31@gmai
 </tr>
 <tr>
 <td width="50%"><a href="https://billelbr.github.io/test/#lab"><img src="./assets/preview/lab.jpg" alt="Gyro Core, an interactive 3D model built only from code"/></a><br/><sub><b>3D Lab.</b> "Gyro Core", a model built only from code. Drag to orbit, switch material, wireframe, light colour, and watch it assemble as you scroll in.</sub></td>
-<td width="50%"><br/><ul>
-<li>Live WebGL background: custom GLSL blob, particles, mouse parallax</li>
+<td width="50%"><br/><b>Things that react to the mouse</b><ul>
+<li>The 3D hero blob swells toward your cursor and pulses when you click</li>
+<li>Billel × Positiv: block letters that face the cursor, light up on hover, spin on click and push a particle field away</li>
+<li>3D Lab: drag to orbit, or <b>drop a .glb exported from Blender</b> onto the viewer (it stays in your browser)</li>
+<li>Cards tilt in 3D with a light that follows the pointer; magnetic buttons; custom cursor</li>
+</ul><b>And the rest</b><ul>
+<li>Live WebGL background: custom GLSL blob, particles, parallax</li>
 <li>Smooth scrolling (Lenis) with GSAP ScrollTrigger</li>
 <li>Masked text reveals, words that light up on scroll, counters</li>
 <li>Custom cursor and magnetic buttons (desktop)</li>
-<li>Marquee that reacts to scroll speed and direction</li>
+<li>Marquee that reacts to scroll speed and direction; the two letters fly together as you scroll</li>
 <li>Accessible: keyboard focus, <code>prefers-reduced-motion</code>, mobile layout</li>
 <li>Static site: no build step, no framework</li>
 </ul></td>
@@ -71,7 +94,7 @@ More design work (branding, UI/UX, social, motion) is on [Behance](https://www.b
 
 <div align="center">
 
-<img src="https://skillicons.dev/icons?i=html,css,js,ts,react,nextjs,threejs,tailwind,supabase,rust,php,mysql,wordpress,figma,ai,ps,ae,pr,git,github&perline=10" alt="Tools: HTML, CSS, JavaScript, TypeScript, React, Next.js, Three.js, Tailwind, Supabase, Rust, PHP, MySQL, WordPress, Figma, Illustrator, Photoshop, After Effects, Premiere, Git, GitHub"/>
+<img src="https://skillicons.dev/icons?i=html,css,js,ts,react,nextjs,threejs,blender,tailwind,supabase,rust,php,mysql,wordpress,figma,ai,ps,ae,pr,git,github&perline=11" alt="Tools: HTML, CSS, JavaScript, TypeScript, React, Next.js, Three.js, Blender, Tailwind, Supabase, Rust, PHP, MySQL, WordPress, Figma, Illustrator, Photoshop, After Effects, Premiere, Git, GitHub"/>
 
 </div>
 
@@ -93,9 +116,12 @@ index.html        page structure and content
 css/style.css     design tokens, layout, responsive rules
 js/main.js        scroll, pins, animation, cursor, navigation
 js/scene.js       fixed WebGL stage (blob shader, four shapes, particles)
-js/lab.js         the interactive "Gyro Core" model
+js/lab.js         the "Gyro Core" model and the .glb viewer
+js/collab.js      the Billel × Positiv scene (B and P, particles, mouse reactions)
 assets/           images, CV, banner, previews
 ```
+
+3D files: export from Blender with *File → Export → glTF 2.0 → glTF Binary (.glb)* and drop the file on the lab viewer (no Draco / meshopt compression, up to 40 MB).
 
 Libraries (loaded from jsDelivr): [Three.js](https://threejs.org) 0.170, [GSAP](https://gsap.com) 3.13 with ScrollTrigger, [Lenis](https://lenis.darkroom.engineering) 1.3. Fonts: Space Grotesk, Inter, JetBrains Mono.
 

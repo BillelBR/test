@@ -30,13 +30,14 @@ float snoise(vec3 v){
 }`;
 
 const BLOB_VERT = /* glsl */`
-uniform float uTime; uniform float uAmp; uniform float uPulse;
+uniform float uTime; uniform float uAmp; uniform float uPulse; uniform vec3 uMDir; uniform float uMStr;
 varying vec3 vNormal; varying vec3 vPos; varying float vDisp;
 ${NOISE}
 vec3 displace(vec3 p){
   float n = snoise(p*.85 + vec3(uTime*.22));
   float n2 = snoise(p*1.9 - vec3(uTime*.38))*.3;
-  float d = (n+n2)*(uAmp+uPulse);
+  float bump = smoothstep(.25,1.,dot(normalize(p),uMDir))*uMStr;
+  float d = (n+n2)*(uAmp+uPulse) + bump;
   return p*(1.+d);
 }
 void main(){
@@ -196,7 +197,7 @@ export function createStage(canvas, { reduced = false } = {}) {
   const blobMat = new THREE.ShaderMaterial({
     vertexShader: BLOB_VERT, fragmentShader: BLOB_FRAG,
     uniforms: {
-      uTime: { value: 0 }, uAmp: { value: .17 }, uPulse: { value: 0 },
+      uTime: { value: 0 }, uAmp: { value: .17 }, uPulse: { value: 0 }, uMDir: { value: new THREE.Vector3(0, 0, 1) }, uMStr: { value: 0 },
       uC1: { value: new THREE.Color(0x141c78) }, uC2: { value: new THREE.Color(0x8b5cff) }, uC3: { value: new THREE.Color(0x3de0ff) }
     }
   });
@@ -224,7 +225,8 @@ export function createStage(canvas, { reduced = false } = {}) {
   const cur = { fx: .4, fy: 0, s: .55, core: 0, spin: 0 };
   const vis = [0, 0, 0, 0];
   const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
-  let enabled = true, vel = 0, pulse = 0, w = 1, h = 1;
+  let enabled = true, vel = 0, pulse = 0, w = 1, h = 1, mStr = 0;
+  const ray = new THREE.Raycaster(), tmpC = new THREE.Vector3(), tmpP = new THREE.Vector3(), tmpD = new THREE.Vector3(), tmpQ = new THREE.Quaternion(), tmpS = new THREE.Vector3(), ndc = new THREE.Vector2();
 
   function resize() {
     w = window.innerWidth; h = window.innerHeight;
@@ -261,6 +263,21 @@ export function createStage(canvas, { reduced = false } = {}) {
       blobMat.uniforms.uPulse.value = Math.min(pulse, .35);
       blob.rotation.y = t * .12; blob.rotation.x = Math.sin(t * .2) * .2;
       wire.rotation.y = -t * .1 + vel * .02; wire.rotation.z = t * .06;
+    }
+
+    // the blob swells toward the cursor when it gets close
+    if (core.visible) {
+      blob.updateWorldMatrix(true, false);
+      tmpC.setFromMatrixPosition(blob.matrixWorld);
+      const Rw = 1.45 * blob.getWorldScale(tmpS).x;
+      ndc.set(mouse.sx, -mouse.sy); ray.setFromCamera(ndc, camera);
+      ray.ray.closestPointToPoint(tmpC, tmpP);
+      tmpD.copy(tmpP).sub(tmpC);
+      const dist = tmpD.length();
+      tmpD.add(tmpP.copy(camera.position).sub(tmpC).normalize().multiplyScalar(Rw * .6)).normalize();
+      blob.getWorldQuaternion(tmpQ).invert(); tmpD.applyQuaternion(tmpQ);
+      mStr = lerp(mStr, Math.max(0, 1 - dist / (Rw * 1.8)) * .3 * (reduced ? 0 : 1), 1 - Math.pow(.02, dt));
+      blobMat.uniforms.uMStr.value = mStr; blobMat.uniforms.uMDir.value.lerp(tmpD, 1 - Math.pow(.01, dt)).normalize();
     }
 
     // shapes
@@ -305,6 +322,7 @@ export function createStage(canvas, { reduced = false } = {}) {
     go(o) { Object.assign(tgt, o); },
     kick(v) { vel = lerp(vel, v, .4); pulse = Math.max(pulse, Math.min(Math.abs(v) * .0006, .3)); },
     pointer(x, y) { mouse.x = x; mouse.y = y; },
+    burst() { pulse = Math.max(pulse, .32); },
     setEnabled(b) { enabled = b; },
     resize, frame
   };

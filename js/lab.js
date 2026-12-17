@@ -1,6 +1,7 @@
 // "Gyro Core": an interactive model built only from code (no imported mesh). Drag to orbit.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 export function createLab(canvas, ui) {
@@ -118,10 +119,52 @@ export function createLab(canvas, ui) {
     lightA.color.set(hex); lightB.color.set(hex); matGlow.color.set(hex); matOrb.emissive.set(hex);
     wireMats.forEach(m => m.color.set(hex));
   }
-  function setWire(on) { matMain.wireframe = matCore.wireframe = on; }
+  let wireOn = false;
+  function setWire(on) {
+    wireOn = on; matMain.wireframe = matCore.wireframe = on;
+    if (custom) custom.mats.forEach(m => { m.wireframe = on; });
+  }
   function setSpin(on) { controls.autoRotate = on; }
   function setExplode(on) { state.btnExplode = on; }
   function setScrollExplode(v) { state.scrollExplode = v; }
+
+  /* ── bring your own model: a .glb exported from Blender (File → Export → glTF 2.0 → glTF Binary) ── */
+  let custom = null;
+  const floorY = floor.position.y;
+  function clearCustom() {
+    if (!custom) return;
+    scene.remove(custom.wrap);
+    custom.wrap.traverse(o => {
+      if (o.geometry) o.geometry.dispose();
+      [].concat(o.material || []).forEach(m => { Object.values(m).forEach(v => v && v.isTexture && v.dispose()); m.dispose(); });
+    });
+    custom = null;
+  }
+  function showGyro() { clearCustom(); root.visible = true; floor.position.y = floorY; setWire(wireOn); }
+  async function loadModel(file) {
+    if (!/\.glb$/i.test(file.name)) throw new Error('Use a .glb file. In Blender: File → Export → glTF 2.0 → format: glTF Binary.');
+    if (file.size > 40 * 1024 * 1024) throw new Error('That file is over 40 MB. Export a lighter version (fewer polygons, smaller textures).');
+    const buf = await file.arrayBuffer();
+    let gltf;
+    try { gltf = await new Promise((res, rej) => new GLTFLoader().parse(buf, '', res, rej)); }
+    catch (e) {
+      const m = String(e && e.message || e);
+      throw new Error(/draco|meshopt/i.test(m) ? 'This file uses mesh compression I do not decode here. Export again with compression turned off.' : 'I could not read that file as a glTF binary.');
+    }
+    clearCustom();
+    const obj = gltf.scene, mats = new Set();
+    obj.traverse(o => { if (o.isMesh) [].concat(o.material).forEach(m => { m.wireframe = wireOn; mats.add(m); }); });
+    const box = new THREE.Box3().setFromObject(obj), size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
+    const longest = Math.max(size.x, size.y, size.z);
+    if (!isFinite(longest) || longest <= 0) throw new Error('That file has no visible geometry.');
+    obj.position.sub(c);
+    const wrap = new THREE.Group(); wrap.add(obj); wrap.scale.setScalar(4.4 / longest);
+    scene.add(wrap);
+    root.visible = false;
+    floor.position.y = -(size.y * wrap.scale.x) / 2 - .25;
+    custom = { wrap, mats: [...mats] };
+    return { name: file.name };
+  }
 
   function resize() {
     const w = canvas.clientWidth || 600, h = canvas.clientHeight || 600;
@@ -159,5 +202,5 @@ export function createLab(canvas, ui) {
   canvas.addEventListener('pointerdown', () => ui && ui.onFirstDrag && ui.onFirstDrag(), { once: true });
   setLight('#3d7bff');
 
-  return { frame, setMaterial, setLight, setWire, setSpin, setExplode, setScrollExplode, resize, controls, camera };
+  return { loadModel, showGyro, frame, setMaterial, setLight, setWire, setSpin, setExplode, setScrollExplode, resize, controls, camera };
 }
