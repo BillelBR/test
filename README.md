@@ -84,7 +84,7 @@ Open to **freelance** work too. The quickest way to reach me is [billelbouras31@
 | [**Positiv Agency**](https://positiv.agency) | Marketing site for an embedded creative team serving channel partners. | Web design, front-end |
 | [**PositivStudio**](https://github.com/BillelBR/PositivStudio) | Windows video editor: timeline, motion graphics, automatic subtitles, AI assistant. Runs locally. | TypeScript |
 | [**Verba**](https://github.com/BillelBR/verba) | Writing assistant across apps: suggestions, correction, offline EN / FR / AR translation, wrong-keyboard fixer. | Rust |
-| [**Gold Algeria**](https://billelbr.github.io/dzgoldprice/) | Live gold prices in Algeria (18 / 21 / 22 / 24 carat) with charts and an Arabic / English switch. | JavaScript |
+| [**Browser Bridge for Claude**](https://github.com/BillelBR/Claude-in-Chrome-) | Open-source Chrome extension and local MCP server that let Claude Code or Claude Desktop work in the tabs you share: read, click, type, screenshots. Off by default, local only. Independent project, not made by Anthropic. | JavaScript, Chrome MV3, MCP |
 | **Canteen Management** | Meals, suppliers, stock and daily operations with a dashboard. | PHP, MySQL |
 
 More design work (branding, UI/UX, social, motion) is on [Behance](https://www.behance.net/billelbouras).
