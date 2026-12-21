@@ -276,6 +276,23 @@ main,footer{position:relative;z-index:1}
 .card::after{z-index:2}
 .form{position:relative}
 .lab-stage.collab-stage{aspect-ratio:5/4;max-height:70svh}
+/* the section wears Positiv's own palette: ink #211D1D, paper #F2F2ED, lime #F0F879, electric purple #5915FF */
+.collab{--cyan:#F0F879;--grad:linear-gradient(110deg,#F0F879 0%,#F2F2ED 100%)}
+.collab .collab-text{color:#c9c6bd}
+.collab .fact{background:rgba(33,29,29,.7)}
+.collab .fact::before{background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(240,248,121,.14),transparent 70%)}
+.collab .fact:hover{border-color:rgba(240,248,121,.45)}
+.collab .fact p{color:#b9b5ab}
+.collab .t-saas{color:#cdb8ff;background:rgba(89,21,255,.28)}
+.collab .t-web{color:#211D1D;background:#F0F879}
+.collab .t-app{color:#F2F2ED;background:rgba(242,242,237,.14)}
+.collab .btn{background:#F0F879;color:#211D1D;box-shadow:0 10px 40px -14px rgba(240,248,121,.5)}
+.collab .btn:hover{color:#211D1D}
+.collab .btn-ghost{background:transparent;color:#F0F879;border:1px solid rgba(240,248,121,.6);box-shadow:none}
+.collab .btn-ghost:hover{border-color:#F0F879}
+.collab .collab-stage{background:radial-gradient(circle at 50% 42%,rgba(89,21,255,.28),#211D1D 68%);border-color:rgba(240,248,121,.18)}
+.collab .lab-hud{color:#9d998f}
+.collab .lab-hint{background:rgba(242,242,237,.08);color:#d8d5cc}
 
 /* ───────── lab ───────── */
 .lab{padding:clamp(80px,14vh,170px) 0;position:relative}

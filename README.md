@@ -11,7 +11,7 @@
 </p>
 
 <a href="https://billelbr.github.io/test/">
-  <img src="./assets/preview/hero.jpg" alt="Portfolio hero: a living 3D blob that swells toward the mouse, the Billel × Positiv chip and the headline Crafting web, SaaS and 3D experiences." width="100%"/>
+  <img src="./assets/preview/hero.jpg" alt="Portfolio hero: a living 3D blob that swells toward the mouse, the Billel × Positiv chip and the headline I build websites, SaaS platforms and real-time 3D." width="100%"/>
 </a>
 
 **[Open the live portfolio →](https://billelbr.github.io/test/)**
@@ -20,7 +20,7 @@
 
 ## About
 
-I'm **Billel Bouras**, a full-stack developer and graphic designer from **Blida, Algeria**. I build fast websites, multi-role SaaS platforms and real-time 3D with Three.js, and I design the brand around them. **Blender** is my hobby: I love it and I'm learning it. I trained in graphic arts and taught myself to code by shipping real projects, so the same person draws the interface and wires it up.
+I'm **Billel Bouras**, a full-stack developer and graphic designer. I build fast websites, multi-role SaaS platforms and real-time 3D with Three.js, and I design the brand around them. **Blender** is my hobby: I love it and I'm learning it. I trained in graphic arts and taught myself to code by shipping real projects, so the same person draws the interface and wires it up.
 
 ## Billel × Positiv
 
@@ -28,7 +28,7 @@ I work with **[Positiv](https://positiv.agency)**, an embedded creative team for
 
 <table>
 <tr>
-<td width="55%"><a href="https://billelbr.github.io/test/#positiv"><img src="./assets/preview/collab.jpg" alt="Interactive 3D letters B and P with an × between them; they follow the cursor and spin on click"/></a></td>
+<td width="55%"><a href="https://billelbr.github.io/test/#positiv"><img src="./assets/preview/collab.jpg" alt="The real Positiv logo in 3D; it follows the cursor and spins on click"/></a></td>
 <td>
 <ul>
 <li><b>POSITIV OS</b>: the platform where clients send requests, the team delivers and every hour is tracked (private)</li>
@@ -61,7 +61,7 @@ Open to **freelance** work too. The quickest way to reach me is [billelbouras31@
 <td width="50%"><a href="https://billelbr.github.io/test/#lab"><img src="./assets/preview/lab.jpg" alt="Gyro Core, an interactive 3D model built only from code"/></a><br/><sub><b>3D Lab.</b> "Gyro Core", a model built only from code. Drag to orbit, switch material, wireframe, light colour, and watch it assemble as you scroll in.</sub></td>
 <td width="50%"><br/><b>Things that react to the mouse</b><ul>
 <li>The 3D hero blob swells toward your cursor and pulses when you click</li>
-<li>Billel × Positiv: block letters that face the cursor, light up on hover, spin on click and push a particle field away</li>
+<li>Billel × Positiv: the real Positiv logo in 3D (extruded from the company's own SVG, in its ink, paper, lime and purple palette) that tilts toward the cursor, lifts the letter you hover, spins on click and pushes a particle field away</li>
 <li>3D Lab: drag to orbit, or <b>drop a .glb</b> (for example from Blender) onto the viewer (it stays in your browser)</li>
 <li>Cards tilt in 3D with a light that follows the pointer; magnetic buttons; custom cursor</li>
 </ul><b>And the rest</b><ul>
@@ -69,7 +69,7 @@ Open to **freelance** work too. The quickest way to reach me is [billelbouras31@
 <li>Smooth scrolling (Lenis) with GSAP ScrollTrigger</li>
 <li>Masked text reveals, words that light up on scroll, counters</li>
 <li>Custom cursor and magnetic buttons (desktop)</li>
-<li>Marquee that reacts to scroll speed and direction; the two letters fly together as you scroll</li>
+<li>Marquee that reacts to scroll speed and direction; the Positiv logo assembles itself letter by letter as you scroll</li>
 <li>Accessible: keyboard focus, <code>prefers-reduced-motion</code>, mobile layout</li>
 <li>Static site: no build step, no framework</li>
 </ul></td>
@@ -118,7 +118,7 @@ css/style.css     design tokens, layout, responsive rules
 js/main.js        scroll, pins, animation, cursor, navigation
 js/scene.js       fixed WebGL stage (blob shader, four shapes, particles)
 js/lab.js         the "Gyro Core" model and the .glb viewer
-js/collab.js      the Billel × Positiv scene (B and P, particles, mouse reactions)
+js/collab.js      the Billel × Positiv scene (the Positiv logo from assets/positiv-logo.svg, particles, mouse reactions)
 assets/           images, CV, banner, previews
 ```
 
@@ -128,6 +128,6 @@ Libraries (loaded from jsDelivr): [Three.js](https://threejs.org) 0.170, [GSAP](
 
 ## Contact
 
-**Billel Bouras** · Blida, Algeria · [billelbouras31@gmail.com](mailto:billelbouras31@gmail.com) · +213 797 47 59 13
+**Billel Bouras** · [billelbouras31@gmail.com](mailto:billelbouras31@gmail.com) · +213 797 47 59 13
 
 © 2026 Billel Bouras. The code, design and my own work shown here are mine; client and third-party brands appear only as examples of design work.

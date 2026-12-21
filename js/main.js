@@ -45,7 +45,7 @@ const lab = createLab($('#labCanvas'), {
 });
 if (!lab) { $('#labFallback').hidden = false; $('#labCanvas').style.display = 'none'; $('#labStage .lab-hud').style.display = 'none'; $('#labHint').style.display = 'none'; }
 const collab = createCollab($('#collabCanvas'), {
-  onHover: name => { $('#collabHint').textContent = name || (fine ? 'Move your mouse, then click' : 'Tap a letter to spin it'); }
+  onHover: name => { $('#collabHint').textContent = name || (fine ? 'Move your mouse, then click' : 'Tap the logo to spin it'); }
 });
 if (!collab) { $('#collabFallback').hidden = false; $('#collabCanvas').style.display = 'none'; $('.collab-stage .lab-hud').style.display = 'none'; $('#collabHint').style.display = 'none'; }
 
@@ -117,11 +117,7 @@ function splitWords(el) {
     return s;
   });
 }
-const clock = () => {
-  const t = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Algiers', hour: '2-digit', minute: '2-digit' }).format(new Date());
-  $('#clock').textContent = t; $('#clock2').textContent = t;
-};
-clock(); setInterval(clock, 20000);
+
 
 /* ───────── intro ───────── */
 const intro = gsap.timeline({ defaults: { ease: 'power4.out' } });
@@ -256,7 +252,7 @@ ScrollTrigger.create({
   onToggle: s => { if (s.isActive) applyZone('work'); }
 });
 
-/* ───────── collab: scroll brings the two letters together ───────── */
+/* ───────── collab: scroll assembles the logo ───────── */
 if (collab) {
   ScrollTrigger.create({ trigger: '.collab-stage', start: 'top 98%', end: 'center 56%', scrub: .5, onUpdate: s => collab.setProgress(s.progress) });
 }
